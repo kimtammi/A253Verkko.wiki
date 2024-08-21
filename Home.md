@@ -38,3 +38,11 @@ Ethernet adapter Ethernet:
 ```
 Näiden tietojen perusteella saadaan piirrettyjä kaaviokuvia luokan verkosta:
 ![Luokan verkko](https://github.com/user-attachments/assets/55bcb5fc-6298-4995-8d7e-b7d3b54731ef)
+
+## IPv4-osoitteet 
+IPv4 osoiteissa on 32 bittiä. Osoite koostuu koneosasta (host) ja verkko-osasta (network). Teoriasssa verkko-osassa voi olla 1-31 bittiä, mutta käytännössä raja yleensä vedetään 8 bitin välein, jolloin puhutaan **luokallisista** (class based) osoitteista. Reitittimistä ja operaattoreiden asiaksverkoissa käytetään yleensä **luokattomia** (Classless Inter Domai Routing, CIDR) osoitteita, jossa maski määritellään tarpeen mukaan.
+
+### Luokalliset IP-osoitteet
+| Luokka | Bittimaski | Desimaalimaski | Osoitealue |
+|---|---|---|---|
+A | /8 | 255.0.0.0 | 0.0.0.0 - 127.255.255.255
