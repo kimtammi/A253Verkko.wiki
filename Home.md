@@ -4,6 +4,8 @@ Nykyisin lähes kaikki tietoverkot toimivat **TCP/IP**-protokollan varassa. Se o
 ## IP-osoitteet 
 Nykyään käytetään rinnan kahta erillaista IP-osoitejärjestelmää **IPv6** ja **IPv4** Ipv6 on uudempi standardi, jossa osoitteen pituus 128 bittiä, josta 48 bittiä on koneen varkkokortin osoitteita. Pää osin järjestelmistä kuitenkin käyttää edelleen vanhaa 32 bittistä IPv4 standardia. Siinä Ip-osoite on ns. looginen osoite, jonka käyttäjä tai koneen asentaja määrittelee koneelle. Sen lisäksi määritellään ns. **verkkopeite** eli **maski**, joka kertoo, mitkä bitit osoitteesta kuuluvat verkon osoitteesee Ja mitkä ovat konen osoitetta verkon sisällä, Lisäksi tarvitaan vielä erillinen fyysinen osoite, jota kutsutaan **MAC-osoitteeksi** (Media Access Control). 
 
+## Luokan A253 koneen asetukset
+`ipconfig /all` -komennolla  koneen asetukset
 ```Shell
 Windows IP Configuration
 
