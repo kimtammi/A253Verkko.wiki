@@ -3,3 +3,34 @@ Nykyisin lähes kaikki tietoverkot toimivat **TCP/IP**-protokollan varassa. Se o
 
 ## IP-osoitteet 
 Nykyään käytetään rinnan kahta erillaista IP-osoitejärjestelmää **IPv6** ja **IPv4** Ipv6 on uudempi standardi, jossa osoitteen pituus 128 bittiä, josta 48 bittiä on koneen varkkokortin osoitteita. Pää osin järjestelmistä kuitenkin käyttää edelleen vanhaa 32 bittistä IPv4 standardia. Siinä Ip-osoite on ns. looginen osoite, jonka käyttäjä tai koneen asentaja määrittelee koneelle. Sen lisäksi määritellään ns. **verkkopeite** eli **maski**, joka kertoo, mitkä bitit osoitteesta kuuluvat verkon osoitteesee Ja mitkä ovat konen osoitetta verkon sisällä, Lisäksi tarvitaan vielä erillinen fyysinen osoite, jota kutsutaan **MAC-osoitteeksi** (Media Access Control). 
+
+```Shell
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : a253-03
+   Primary Dns Suffix  . . . . . . . : starasoft.intra
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : starasoft.intra
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : starasoft.intra
+   Description . . . . . . . . . . . : Intel(R) Ethernet Connection (7) I219-LM
+   Physical Address. . . . . . . . . : 84-A9-3E-8C-24-C1
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::df6:b6cc:6510:497b%10(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.253.103(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, 18 August 2024 23.31.28
+   Lease Expires . . . . . . . . . . : Thursday, 29 August 2024 10.14.20
+   Default Gateway . . . . . . . . . : 192.168.253.1
+   DHCP Server . . . . . . . . . . . : 10.66.0.2
+   DHCPv6 IAID . . . . . . . . . . . : 109357374
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2D-E1-39-4F-84-A9-3E-8C-24-C1
+   DNS Servers . . . . . . . . . . . : 10.66.0.2
+                                       10.66.0.3
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+```
