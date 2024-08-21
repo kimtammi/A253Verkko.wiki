@@ -36,3 +36,5 @@ Ethernet adapter Ethernet:
                                        10.66.0.3
    NetBIOS over Tcpip. . . . . . . . : Enabled
 ```
+Näiden tietojen perusteella saadaan piirrettyjä kaaviokuvia luokan verkosta:
+![Luokan verkko](https://github.com/user-attachments/assets/55bcb5fc-6298-4995-8d7e-b7d3b54731ef)
