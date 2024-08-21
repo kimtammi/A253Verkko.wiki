@@ -49,4 +49,23 @@ A | /8 | 255.0.0.0 | 0.0.0.0 - 127.255.255.255 | 16milj
 B | /16 | 255.255.0.0 | 128.0.0.0 - 191.255.255.255 | 65 536
 C | /24 | 255.255.255.0 | 192.0.0.0 -223.255.255.255 | 256
 
-Näiden lisäksi on myös D- ja E ne ei kuitenkaan ota kantaa verkkobittien määrään. D-luokka on ryhmäosoitteita varten (multicast group). Osoitteen alkuosa  (ensimmäinen okteti) on välillä 224 - 239. E-luokka  (Experimental) on tarkoitettu tilapäisen käyttöön, kun kehitetään uusia protokollia.
+Näiden lisäksi on myös D- ja E ne ei kuitenkaan ota kantaa verkkobittien määrään. D-luokka on ryhmäosoitteita varten (multicast group). Osoitteen alkuosa  (ensimmäinen okteti) on välillä 224 - 239. E-luokka  (Experimental) johon loput osoitteet kuuluvat, tarkoitettu tilapäisen käyttöön, kun kehitetään uusia protokollia.
+
+### Luokattomat soitteet 
+Luokallisia osoitteita käyttettäessä kone määrät ovat joko liian suuria tai liian pieniä. Suuret osoitesarjat (a- ja b- luokat) Voidaan jakaa peinempiin osiin, jolloin puhutaan aliverkottamisesta (subnetting) tai pieniä osoitesarjoja voi yhdistää suuremmaksi verkoksi yliverkottamalla (supernetting)
+
+Esimerkiksi jaetaan A-luokka kahdeksi n. 8 miljoonan koneen verkoksi
+
+Alkuperäinen A-luokka `10.0.0.0/8`16 milj. koneta. Desimaalimaski on 255.0.0.0 (255 on binääärilukuna 11111111 eli 8kpl 1-bittejä)
+
+Jaetaan  verko kahtia lisäämällä maskiin 1 bitti `10.0.0.0./9` ja uusi desimaalimaski on255.128.0.0
+
+`11111111 00000000 00000000 00000000`on 8 bitin maski ja desimaliesityksenä `255.0.0.0`
+`11111111 10000000 00000000 00000000`on 9 bitin maski ja se desimaalimaskina `288.128.0.0`
+
+> :bulb: Oktetti (ocvtet)tarkoittaa 8 bitin ryhmää. Tietoliikenteessä ei käytetä termiä tavu, koska tavu voi olla  myös lyhyempi tai pidempi. Oktetti jossa kaikki bitit ovat 1-bittejä on desimaalilukuina 255. Jos kaikki bitit ovat 0:a desimaaliarvo on 0.
+
+| Painoarvo | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|
+2:n potenssi | 2^7^ | 2^6^ | 2^5^ | 2^4^ | 2^3^ | 2^2^ | 2^1^ | 2^0^
+Desimaaliluku | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
