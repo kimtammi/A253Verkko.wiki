@@ -1,0 +1,2 @@
+# TCP/IP-verkot
+Nykyisin lähes kaikki tietoverkot toimivat **TCP/IP**-protokollan varassa. Se on lyhenne sanoista **Transmission Control / Internet Protokol** Liikenne internetissä liikkuu IP-Osoitteiden perusteella. Käyttäjät eivät kuitenkaan kirjoita osoitteita suoraan, vaan käyttävät koneiden nimiä. Ylensä nim selviää hakukonetta käyttämällä, kuten Googlea tai bingiä käytämällä. **DNS-palvelu (Domain Name service)** vaihtaa nimen sitä vastaavaksi IP-osoiteeksi.
