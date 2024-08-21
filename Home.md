@@ -63,7 +63,7 @@ Jaetaan  verko kahtia lisäämällä maskiin 1 bitti `10.0.0.0./9` ja uusi desim
 `11111111 00000000 00000000 00000000`on 8 bitin maski ja desimaliesityksenä `255.0.0.0`
 `11111111 10000000 00000000 00000000`on 9 bitin maski ja se desimaalimaskina `288.128.0.0`
 
-> :bulb: Oktetti (ocvtet)tarkoittaa 8 bitin ryhmää. Tietoliikenteessä ei käytetä termiä tavu, koska tavu voi olla  myös lyhyempi tai pidempi. Oktetti jossa kaikki bitit ovat 1-bittejä on desimaalilukuina 255. Jos kaikki bitit ovat 0:a desimaaliarvo on 0.
+> :bulb: Oktetti (octet)tarkoittaa 8 bitin ryhmää. Tietoliikenteessä ei käytetä termiä tavu, koska tavu voi olla  myös lyhyempi tai pidempi. Oktetti jossa kaikki bitit ovat 1-bittejä on desimaalilukuina 255. Jos kaikki bitit ovat 0:a desimaaliarvo on 0.
 
 | Painoarvo | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|---|
