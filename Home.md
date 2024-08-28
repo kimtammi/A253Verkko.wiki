@@ -123,4 +123,15 @@ Yliverkotuksessa (supernetting) yhdistetään peräkkäisiä osoitesarjoja toisi
 
 > :warning: Yhdistäminen pitä aloittaa alusta eli esim. verkosta 192.168.0.0 Esim. verkkojen 192.168.1.0 ja 192.168.2.2 yhdistäminen ei ole mahdollista. Suuremman osoitesarjan jakaminen oienempiin verkkoihin on paljon helpompaa. Yliverkotuksessa kannattaa käyttää verkkolaskinta, koska se estää väärien vrkkojen yhdistämiset. 
 
+## Julkiset ja yksityiset osoitteet
+intyernetissä tapahtuvassa liikenteessä IP-osoite on ostettava ja rekisteröitävä organisaatiolle. julkisesti näkyville palvelimille ja organisaation internettiin yhdistävällä reitittimellä pitää olla tälläinen **julkinen (public)** osoite. Organisaation sisäisissä verkossa sen sijaan käytetään **yksityisiä (private)** osoitteita, joita kukaan ei omista. Nämä osoitteet muutetaan internettiin suuntautuvassa liikenteessä julkisiksi ositteeksi **osoitteenkääntöpalvelun (NAT, Network Address Tarnslation)** avulla. Yksityisiä ositteita kutsutaan myös **intranet** osoitteiksi. Käytettävissä olevat yksityisositteet ilmenevät seuraaavasta taulukosta:
+
+| Luokka | Sarjat |
+|---|---|
+A | 10.0.0.0/8
+B | 172.16.0.0/16 - 172.31.0.0/16
+C | 192.168.0.0/24 - 192.168.255.0/24
+
+
+
 ### Looginen ja fyysinen osoite
