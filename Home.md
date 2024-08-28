@@ -116,6 +116,8 @@ Taulukon ensimmäisessä esimerkisä verkko- ja koneosan raja menee okteteittain
 * `10`koneosoite, 2 desimaalilukuna
 * `11`suunnattu levitysosoite, 3 desimaaalilukuna
 
+![Kotiverkko](https://github.com/user-attachments/assets/d860776d-c91d-4b21-bb7f-31ea20a7a880)
+
 ### Yliverkotus
 Yliverkotuksessa (supernetting) yhdistetään peräkkäisiä osoitesarjoja toisiinsa. Yleensä tätä tehdään c-luokkien ositeella. esim. käytössä on 192.168. -alkuisia luokkia.
 
