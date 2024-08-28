@@ -108,3 +108,19 @@ Esimerkkejä seuraavassa taulukossa:
 172.18.64.1/16 | 172.18.0.0 | 172.18.255.255
 192.168.253.100/24 | 192.168.253.0 | 192.168.253.255
 83.38.132.1/30 | 83.38.132.0 | 83.38.132.3
+
+Taulukon ensimmäisessä esimerkisä verkko- ja koneosan raja menee okteteittain. Viimeisessä on tehty maksimaalinen aliverkotus. Koneosaan jää anoastaan 2 bittiä.
+
+* `00`verkko-osoite, 0 desimaalilukuna
+* `01`koneosoite, 1 desimaalilukuna
+* `10`koneosoite, 2 desimaalilukuna
+* `11`suunnattu levitysosoite, 3 desimaaalilukuna
+
+### Yliverkotus
+Yliverkotuksessa (supernetting) yhdistetään peräkkäisiä osoitesarjoja toisiinsa. Yleensä tätä tehdään c-luokkien ositeella. esim. käytössä on 192.168. -alkuisia luokkia.
+
+192.168.0.0/24 ja 192.168.1.0/24 voidaan yhdistää toisiinsa pienentämälä maski 23 bittiin. Tällöin syntyy uusi verkko 192.168.0.0/23, jonka verkko-osoite on 192.168.0.0 ja levitysosoite 192.168.1.255. Tällöin saadaa aikaiseksi n. 500 koneen verkko. Jos bittimäärä maskissa pinennetään 22:en saadan yhdistettyä 4 peräkkäistä verkkoa yhdeksi 1000 koneen verkoksi. 192.168.0.0, 192.168.1,0, 192.168.2.0 ja 192.168.3.0 osoitesarjat voidaan yhdistää keskenään, jolloin sadaan verkko 192.168.0.0/22, jonka verkko-osoite on 192.168.3.255.
+
+> :warning: Yhdistäminen pitä aloittaa alusta eli esim. verkosta 192.168.0.0 Esim. verkkojen 192.168.1.0 ja 192.168.2.2 yhdistäminen ei ole mahdollista. Suuremman osoitesarjan jakaminen oienempiin verkkoihin on paljon helpompaa. Yliverkotuksessa kannattaa käyttää verkkolaskinta, koska se estää väärien vrkkojen yhdistämiset. 
+
+### Looginen ja fyysinen osoite
