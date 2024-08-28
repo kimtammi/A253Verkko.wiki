@@ -137,15 +137,16 @@ C | 192.168.0.0/24 - 192.168.255.0/24
 # Looginen ja fyysinen osoite
 Kun tietokone haluaa lähettää dataa toiselle tietokoneelle, se selvittää ensin ovatko  IP- ositteet samassa verkossa vain erissä verkossa.
 
-1. Verrrataan pmaa IP-osoitetta ja maskin toisen koneen IP-osoitteeseen ja _omaan_ maskiin
-2. Jos tuloksena on sama verkko-osa, ollaan samassa verkossa, jolloin lähetäminen onnistuu suoraan.
+## Lähettäjä ja vastaanottaja samassa verkossa
+1. Verrrataan pmaa IP-osoitetta `192.168.253.100`ja maskia `255.255.255.0` toisen koneen IP-osoitteeseen `192.168.253.110`ja _omaan_ maskiin
+2. Jos tuloksena on sama verkko-osa,`192.168.253.0` ollaan samassa verkossa, jolloin lähetäminen onnistuu suoraan.
 3. Selvitetään **ARP-kyselyllä**, mikä on vastaanottavan koneen fyysinen osoite.
-4. Lähetetään viesti saatuun fyysiseen osoitteeseen  
+4. Lähetetään viesti saatuun fyysiseen osoitteeseen `84-a9-3e-8c-24-70`
 
 ![ARP kysely](https://github.com/user-attachments/assets/ad47ca26-7c9b-4452-bbba-2d5b616fa057)
 
 ## Lähettää ja vastaja eri verkoissa
-1. Verrrataan pmaa IP-osoitetta ja maskin toisen koneen IP-osoitteeseen ja _omaan_ maskiin
+1. Verrrataan pmaa IP-osoitetta `192.168.253.110`ja maskin`255.255.255.0` toisen koneen IP-osoitteeseen ` ja _omaan_ maskiin
 2. Jos tulos ei ole sama, vastaanottaja on toisessa verkossa ja paketti piotää lähettää lähimmälle reitittimelle eli ns. oletusyhdyskäytävälle.
 3. Katsotaan omista setuksista, mikä on tämän reitittimen IP-osoite.
 4. Kysytään ARP-kyselyllä reitittimen fyysinen osoite.
