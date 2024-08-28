@@ -99,7 +99,7 @@ Konebittien määrä ratkaisee kunka monta laitetta verkoon mahtuu. Jos verkkobi
 Verkon nosoitteessa kaikki koneosan bitit ovat 0-bittejä. esim. luokan verkon osite on ´192.168.253.0/24`Viimeinen oktetti on binääri lukuna `00000000` ja desimaalilukuna 0.
 
 #### Levitys osoite
-Kaikille koneille osoitetut viestit lähetetään IP-osoitteeseen, jonka kaikki bitit ovat 1-bittejä. Luokan verkossa se on `192.168.253.255/24`, jos viimeinen  okteti on binäärimuodossa `11111111`ja desimaaliossassa 255. Tästä osoitteesta käytetään yleisesti  nimitystä **broadcast-osoite**. Täsmällinen termi olisi suunnattu levitysosoite (directed broadcast). Tämän lisäksi puhutaan ylesilevitysositteesta (broadcast address), jonka avula lähetetään viesti kaikien verkkojen kaikille koneille. Osoite on silloin `255.255.255.255`. Tällä osoitteella varustettua liikennettä ei saa päästää oman organisaation ulkopuolelle.
+Kaikille koneille osoitetut viestit lähetetään IP-osoitteeseen, jonka kaikki bitit ovat 1-bittejä. Luokan verkossa se on `192.168.253.255/24`, jos viimeinen  oktetti on binäärimuodossa `11111111`ja desimaaliossassa 255. Tästä osoitteesta käytetään yleisesti  nimitystä **broadcast-osoite**. Täsmällinen termi olisi suunnattu levitysosoite (directed broadcast). Tämän lisäksi puhutaan ylesilevitysositteesta (broadcast address), jonka avulla lähetetään viesti kaikien verkkojen kaikille koneille. Osoite on silloin `255.255.255.255`. Tällä osoitteella varustettua liikennettä ei saa päästää oman organisaation ulkopuolelle.
 
 Esimerkkejä seuraavassa taulukossa:
 | Ip-osoite | Verkon osoite | Suunnattu levitysosoite |
@@ -121,17 +121,15 @@ Yliverkotuksessa (supernetting) yhdistetään peräkkäisiä osoitesarjoja toisi
 
 192.168.0.0/24 ja 192.168.1.0/24 voidaan yhdistää toisiinsa pienentämälä maski 23 bittiin. Tällöin syntyy uusi verkko 192.168.0.0/23, jonka verkko-osoite on 192.168.0.0 ja levitysosoite 192.168.1.255. Tällöin saadaa aikaiseksi n. 500 koneen verkko. Jos bittimäärä maskissa pinennetään 22:en saadan yhdistettyä 4 peräkkäistä verkkoa yhdeksi 1000 koneen verkoksi. 192.168.0.0, 192.168.1,0, 192.168.2.0 ja 192.168.3.0 osoitesarjat voidaan yhdistää keskenään, jolloin sadaan verkko 192.168.0.0/22, jonka verkko-osoite on 192.168.3.255.
 
-> :warning: Yhdistäminen pitä aloittaa alusta eli esim. verkosta 192.168.0.0 Esim. verkkojen 192.168.1.0 ja 192.168.2.2 yhdistäminen ei ole mahdollista. Suuremman osoitesarjan jakaminen oienempiin verkkoihin on paljon helpompaa. Yliverkotuksessa kannattaa käyttää verkkolaskinta, koska se estää väärien vrkkojen yhdistämiset. 
+> :warning: Yhdistäminen pitä aloittaa alusta eli esim. verkosta 192.168.0.0 Esim. verkkojen 192.168.1.0 ja 192.168.2.2 yhdistäminen ei ole mahdollista. Suuremman osoitesarjan jakaminen oienempiin verkkoihin on paljon helpompaa. Yliverkotuksessa kannattaa käyttää verkkolaskinta, koska se estää väärien verkkojen yhdistämiset. 
 
 ## Julkiset ja yksityiset osoitteet
-intyernetissä tapahtuvassa liikenteessä IP-osoite on ostettava ja rekisteröitävä organisaatiolle. julkisesti näkyville palvelimille ja organisaation internettiin yhdistävällä reitittimellä pitää olla tälläinen **julkinen (public)** osoite. Organisaation sisäisissä verkossa sen sijaan käytetään **yksityisiä (private)** osoitteita, joita kukaan ei omista. Nämä osoitteet muutetaan internettiin suuntautuvassa liikenteessä julkisiksi ositteeksi **osoitteenkääntöpalvelun (NAT, Network Address Tarnslation)** avulla. Yksityisiä ositteita kutsutaan myös **intranet** osoitteiksi. Käytettävissä olevat yksityisositteet ilmenevät seuraaavasta taulukosta:
+internetissä tapahtuvassa liikenteessä IP-osoite on osoitettava ja rekisteröitävä organisaatiolle. Julkisesti näkyville palvelimille ja organisaation internettiin yhdistävällä reitittimellä pitää olla tälläinen **julkinen (public)** osoite. Organisaation sisäisissä verkossa sen sijaan käytetään **yksityisiä (private)** osoitteita, joita kukaan ei omista. Nämä osoitteet muutetaan internettiin suuntautuvassa liikenteessä julkisiksi osoitteeksi **osoitteenkääntöpalvelun (NAT, Network Address Tarnslation)** avulla. Yksityisiä osoitteita kutsutaan myös **intranet** osoitteiksi. Käytettävissä olevat yksityisosoitteet ilmenevät seuraaavasta taulukosta:
 
 | Luokka | Sarjat |
 |---|---|
 A | 10.0.0.0/8
 B | 172.16.0.0/16 - 172.31.0.0/16
 C | 192.168.0.0/24 - 192.168.255.0/24
-
-
 
 ### Looginen ja fyysinen osoite
