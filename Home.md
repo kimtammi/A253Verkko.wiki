@@ -153,7 +153,7 @@ Kun tietokone haluaa lähettää dataa toiselle tietokoneelle, se selvittää en
 5. lähetetetään paketti reitittimen limoittaam fyysiseen osoitteeseen
 
 ARP-kyselyiden vastauksenb tallenettaan tietokoneen ARP-välimuistiin (ARP Cache). Windows koneissa tieto pidetään välimuistissa 4 minuuttia. Aktiivilaitteiden ARP-välimuistista yleensä puoli tuntia.
-Arp-välinuistin sisällön saa näkyviin komennolla ´arp -a´
+Arp-välinuistin sisällön saa näkyviin komennolla `arp -a`
 
 ```shell
 C:\Users\tammikim>arp -a
@@ -183,4 +183,16 @@ Interface: 192.168.253.103 --- 0xa
   224.0.0.22            01-00-5e-00-00-16     static
   224.0.0.251           01-00-5e-00-00-fb     static
   224.0.0.252           01-00-5e-00-00-fc     static
-``
+```
+`ff-ff-ff-ff-ff-ff`  MAC-osoitteessa kaikki 48 bittiä ovat 1-bittejä. Tämä merkintä tarkoitttaa kaikkia koneita. Sitä käytetään lähetäessä levitys viestejä (broadcast). MAC-osoitteisssa käytetään heksadesimaalinumeroita. 8 1-bittiä on heksadesimaalimuodossa `ff`.
+
+| Binääriluku | Desimaaliluku | Heksadesimaaliluku | 
+|---|---|---| 
+`00000000` | 0 | 0
+`00000001` | 1 | 1
+`00000010` | 2 | 2
+`00000011`| 3 | 3
+`00001010` | 10 | A
+`00001011` |  11 | B
+`00001100`| 12 | C
+`00001111` | 15 | F 
