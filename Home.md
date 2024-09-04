@@ -153,7 +153,7 @@ Kun tietokone haluaa lähettää dataa toiselle tietokoneelle, se selvittää en
 5. lähetetetään paketti reitittimen limoittaam fyysiseen osoitteeseen
 
 ARP-kyselyiden vastauksenb tallenettaan tietokoneen ARP-välimuistiin (ARP Cache). Windows koneissa tieto pidetään välimuistissa 4 minuuttia. Aktiivilaitteiden ARP-välimuistista yleensä puoli tuntia.
-Arp-välinuistin sisällön saa näkyviin komennolla árp -a´
+Arp-välinuistin sisällön saa näkyviin komennolla ´arp -a´
 
 ```shell
 C:\Users\tammikim>arp -a
