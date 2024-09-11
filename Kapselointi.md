@@ -47,3 +47,5 @@ Portti numeroita voi tarkastella komennolla `netstat`. Se kertoo, mitä sokettej
 Jos tilana on `ESTALISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIME_WAIT`- tila kertoo , että yhteyttä ollaan lopettamassa, mutta odotetaan vielä mahdollisesti  puuttuvia paketteja. `CLOSE_WAIT`-tilassa on yhteyden aloittaja on ilmoittanut katkaisevan yhteyden, mutta odottaa toisen pään ilmoittavan myös yheyden katkaisemisesta.`LISTENING` kertoo, että koneessa on palvelin sovellus, joika käyttää porttia ja ottaa vastaan yhteyksiä ulkopuolelta.
 
 ![socketit](https://github.com/user-attachments/assets/759587f9-66f6-4cdb-9ec1-06cded365a35)
+
+työaseman täytyy tietää palvelimen IP-osoite ja palvelinohjelman käyttämä kuljetusprotokolla  (TCP tai UPD) ja porttinumero. Ensimmäisen viestin yhteydessä palvelin saa tietää, mihin porttiin ja IP-Osoitteeseen työasemalle vastataan (return socket). Tyä aseman portit ovat **Dynaamisia**,  joka tarkoittaa sitä , että portiksi valitaan jokin yli 1024 oleva portti, joka ei ole muussa käytössä sillä hetkellä. Käytännössä numerot ovat Windows-koneissa yli 10000. 
