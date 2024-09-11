@@ -48,7 +48,7 @@ Jos tilana on `ESTALISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIM
 
 ![socketit](https://github.com/user-attachments/assets/759587f9-66f6-4cdb-9ec1-06cded365a35)
 
-työaseman täytyy tietää palvelimen IP-osoite ja palvelinohjelman käyttämä kuljetusprotokolla  (TCP tai UPD) ja porttinumero. Ensimmäisen viestin yhteydessä palvelin saa tietää, mihin porttiin ja IP-Osoitteeseen työasemalle vastataan (return socket). Tyä aseman portit ovat **Dynaamisia**,  joka tarkoittaa sitä , että portiksi valitaan jokin yli 1024 oleva portti, joka ei ole muussa käytössä sillä hetkellä. Käytännössä numerot ovat Windows-koneissa yli 10000. 
+työaseman täytyy tietää palvelimen IP-osoite ja palvelinohjelman käyttämä kuljetusprotokolla  (TCP tai UPD) ja porttinumero. Ensimmäisen viestin yhteydessä palvelin saa tietää, mihin porttiin ja IP-Osoitteeseen työasemalle vastataan (return socket). Tyä aseman portit ovat **Dynaamisia**,  joka tarkoittaa sitä , että portiksi valitaan jokin yli 1024 oleva portti, joka ei ole muussa käytössä sillä hetkellä. Käytännössä numerot ovat Windows-koneissa yli 10000. Socketit esitetään usein muodossa _IP-osoite_ `:`porttinumero.
 
 # Osoitteenkääntöpalvelu
 edellisessä kuvassa työasemat käytävät intranet-osoitteita, joissa ei voi todellisuudessa käydä suoraan internet-liikennettä. Työaseman IP-osoite pitää vaihtaa julkiseksi IP-osoitteksi ennen reititystä internettiin. IPV4-toteutuksissa tämä tehdään  yleensä reitittimeen asennetun NAT_palvelimen (Network Address Translation) avulla.
@@ -58,7 +58,7 @@ Alkuperäinen NAT toimii siten, että organisaatiolla on esim. 100 kpl julkisia 
 
 Kuvassa NAPT-palvelu luo uudet soketit paluupaketteja varten. Niissä vastaanottajana on  reititin-NAPT-palvelimen julkinen IP-osoite ja jokainen yhetys saa uuden porttinumeron, esim. 10 000 eteenpäin. Yhteyksien ylläpito perustuu yksinkertaiseen taulukkoon:
 
-| Alkuperäinen | Muutettu |
-|---|---|
-| Lähettäjä | Vastaanottaja | Lähettäjä | Vastaanottaja |
+| Alkuperäinen Lähettäjä | Alkuperäinen vastaanottaja | Muutettu lähettäjä | Muutettu vastaanottaja |
 |---|---|---|---|
+192.168.253.100 : 32101 | 135.181.140.230 : 447 | 83.138.183.2 : 10001| 135.181.140.230 : 447
+192.168.253.150 : 12550 | 135.181.140.230 : 447 | 83.138.183.2 : 10002 |135.181.140.230 : 447
