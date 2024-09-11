@@ -56,5 +56,9 @@ Alkuperäinen NAT toimii siten, että organisaatiolla on esim. 100 kpl julkisia 
 
 ![Natti](https://github.com/user-attachments/assets/51dc10f9-90f9-4e71-aed1-5c07d1de44a4)
 
+Kuvassa NAPT-palvelu luo uudet soketit paluupaketteja varten. Niissä vastaanottajana on  reititin-NAPT-palvelimen julkinen IP-osoite ja jokainen yhetys saa uuden porttinumeron, esim. 10 000 eteenpäin. Yhteyksien ylläpito perustuu yksinkertaiseen taulukkoon:
 
-
+| Alkuperäinen | Muutettu |
+|---|---|
+| Lähettäjä | Vastaanottaja | Lähettäjä | Vastaanottaja |
+|---|---|---|---|
