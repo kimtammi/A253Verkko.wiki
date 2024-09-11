@@ -25,7 +25,7 @@ Soketti (socket tarkoittaa asianmukaisesti pistotulppaa. Töpselissä on kaksi n
 
 Portti numeroita voi tarkastella komennolla `netstat`. Se kertoo, mitä soketteja on käytössä. Palvelimen portit eli ns. kuuntelevat portit voi selvittää komennolla `netstat -a`
 
-´´´shell
+```shell
   CP    192.168.32.185:58223   104.22.74.206:https    ESTABLISHED
   TCP    192.168.32.185:58225   20.103.156.88:https    ESTABLISHED
   TCP    192.168.32.185:58226   20.42.73.30:https      ESTABLISHED
@@ -43,7 +43,7 @@ Portti numeroita voi tarkastella komennolla `netstat`. Se kertoo, mitä sokettej
   TCP    [::]:49664             DESKTOP-IEB369K:0      LISTENING
   TCP    [::]:49665             DESKTOP-IEB369K:0      LISTENING
   TCP 
-´´´
+```
 Jos tilana on `ESTALISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIME_WAIT`- tila kertoo , että yhteyttä ollaan lopettamassa, mutta odotetaan vielä mahdollisesti  puuttuvia paketteja. `CLOSE_WAIT`-tilassa on yhteyden aloittaja on ilmoittanut katkaisevan yhteyden, mutta odottaa toisen pään ilmoittavan myös yheyden katkaisemisesta.`LISTENING` kertoo, että koneessa on palvelin sovellus, joika käyttää porttia ja ottaa vastaan yhteyksiä ulkopuolelta.
 
 ![socketit](https://github.com/user-attachments/assets/759587f9-66f6-4cdb-9ec1-06cded365a35)
