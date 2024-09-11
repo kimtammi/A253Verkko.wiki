@@ -24,3 +24,24 @@ Kuvassa näkyy kapselointi periaate. Ethernet-kehys kuljettaa sisälläänm IP-p
 Soketti (socket tarkoittaa asianmukaisesti pistotulppaa. Töpselissä on kaksi nastaa. Samoin tietoliikenneyhteys muodostuu kahden IP-osoitteen ja porttinumeron perusteella. Palvelinsovelluksilla on aina tietty kiinteä portti numero. Esim. web-sovellusten http:n porttinumero 80, SQL serverin 1433. Asiakasohjelmat, kuten selain käyttää dynaamista porttinumeroa, eli jotain vapaa numeroa joka ei ole käytössä. Kun selain muodostaa yhteyden web-palvelimeen sen IP-osoitteen ja TCP-porttinumeron `80`perusteella. Samalla se ilmoittaa oman IP-osoitteeen IP-datagrammissa ja sen portin numeron, johon haluaa ladatun sivun TCP-segmentin lähettäjän porttinumeron avulla.
 
 Portti numeroita voi tarkastella komennolla `netstat`. Se kertoo, mitä soketteja on käytössä. Palvelimen portit eli ns. kuuntelevat portit voi selvittää komennolla `netstat -a`
+
+´´´shell
+  CP    192.168.32.185:58223   104.22.74.206:https    ESTABLISHED
+  TCP    192.168.32.185:58225   20.103.156.88:https    ESTABLISHED
+  TCP    192.168.32.185:58226   20.42.73.30:https      ESTABLISHED
+  TCP    192.168.32.185:58228   20.103.156.88:https    ESTABLISHED
+  TCP    192.168.32.185:58230   13.107.21.239:https    FIN_WAIT_2
+  TCP    192.168.32.185:58232   204.79.197.239:https   TIME_WAIT
+  TCP    192.168.32.185:58233   204.79.197.239:https   TIME_WAIT
+  TCP    192.168.32.185:58243   13.107.21.239:https    TIME_WAIT
+  TCP    192.168.192.1:139      DESKTOP-IEB369K:0      LISTENING
+  TCP    192.168.196.1:139      DESKTOP-IEB369K:0      LISTENING
+  TCP    192.168.222.1:139      DESKTOP-IEB369K:0      LISTENING
+  TCP    [::]:135               DESKTOP-IEB369K:0      LISTENING
+  TCP    [::]:445               DESKTOP-IEB369K:0      LISTENING
+  TCP    [::]:7680              DESKTOP-IEB369K:0      LISTENING
+  TCP    [::]:49664             DESKTOP-IEB369K:0      LISTENING
+  TCP    [::]:49665             DESKTOP-IEB369K:0      LISTENING
+  TCP 
+´´´
+Jos tilana on ´ESTALISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIME_WAIT`- tila kertoo , että yhteyttä ollaan lopettamassa, mutta odotetaan vielä mahdollisesti  puuttuvia paketteja. `CLOSE_WAIT`-tilassa on yhteyden aloittaja on ilmoittanut katkaisevan yhteyden, mutta odottaa toisen pään ilmoittavan myös yheyden katkaisemisesta.`LISTENING` kertoo, että koneessa on palvelin sovellus, joika käyttää porttia ja ottaa vastaan yhteyksiä ulkopuolelta.
