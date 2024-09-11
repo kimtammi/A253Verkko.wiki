@@ -49,3 +49,7 @@ Jos tilana on `ESTALISHED` koneesta on aktiivinen yhteys toiseen koneeseen. `TIM
 ![socketit](https://github.com/user-attachments/assets/759587f9-66f6-4cdb-9ec1-06cded365a35)
 
 työaseman täytyy tietää palvelimen IP-osoite ja palvelinohjelman käyttämä kuljetusprotokolla  (TCP tai UPD) ja porttinumero. Ensimmäisen viestin yhteydessä palvelin saa tietää, mihin porttiin ja IP-Osoitteeseen työasemalle vastataan (return socket). Tyä aseman portit ovat **Dynaamisia**,  joka tarkoittaa sitä , että portiksi valitaan jokin yli 1024 oleva portti, joka ei ole muussa käytössä sillä hetkellä. Käytännössä numerot ovat Windows-koneissa yli 10000. 
+
+# Osoitteenkääntöpalvelu
+edellisessä kuvassa työasemat käytävät intranet-osoitteita, joissa ei voi todellisuudessa käydä suoraan internet-liikennettä. Työaseman IP-osoite pitää vaihtaa julkiseksi IP-osoitteksi ennen reititystä internettiin. IPV4-toteutuksissa tämä tehdään  yleensä reitittimeen asennetun NAT_palvelimen (Network Address Translation) avulla.
+Alkuperäinen NAT toimii siten, että organisaatiolla on esim. 100 kpl julkisia osoitteita, jotka annetaan koneille silloin, kun en liikennöivät interrnettiin. Nykyisin kuitenkin käytettään  NAPT (Network Address and Port Translation), joss kaikki sisäverkon koneet käyttävät internet-liikenteessä  rteitittimen julkisia IP-osoitteita ja muutettua porttinumeroa. Tästä saatetaan käyttää myös lyhennettä PAT (Port Address Translation). Arkikielessä terminä on yleensä pelkkä NAT.
