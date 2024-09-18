@@ -1,4 +1,8 @@
 # Verkonvianhaku
+Käyttöjärjestelmä tarjoaa verkon toiminnan selvittämiseen ja vianhakuun valmiit perustyökalut. Ne ovat pääosin komentopohjaisia.
+|Ohjelma|käyttötarkoitus|
+|---|---|
+PING (Packet Internet Groper) | Lähettää yhteyden testauspaketin kohdejärjestelmälle
 
 Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan testata, ohjelma lähettää ICMP Echo Request -viestinä testipaketin vastaanottajalle. Vastaanottaja läheettää (jos haluaa) paketin takaisin ICMP Echo Reply -viestinä. Komennolla voi selvittää nopeasti toimivatko IP-verkon peruspalvelut.
 
