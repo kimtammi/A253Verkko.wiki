@@ -43,7 +43,7 @@ Options:
 ```
 Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
 
-# NSLOOKUP
+## NSLOOKUP
 Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora ja interaktiivinen tila.`nslookup` `www.raseko.fi` selvittää oletusnimipalvelimelta, mitä IP-osoitteita kohdejärjestelmä käyttää. `nslookup` käynnistää interaktiivisen tilan, jossa voi kysyä useamman koneen tietoja tai hakea muita kuin osoitetietueita DNS-palvelimelta. Interaktiivisesta tilasta poistutaan `exit`-komennolla.
 
 Komennon ohjeen saa näkyville interaktiivisessa tilassa komennolla `help`. Ohjeen alku näyttää seuraavalta:
@@ -162,3 +162,21 @@ Network Destination        Netmask          Gateway       Interface  Metric
         127.0.0.1  255.255.255.255         On-link         127.0.0.1    331
 ```
 Merkintä `0.0.0.0` tarkoittaa mitä tahansa verkkoa tai maskia, jota ei ole erikseen mainittu reititystaulussa. Sitä käytetään oletusreitin määrittelyyn. Oletusreitti johtaa aina lähimpään reitittimeen eli oletusyhdyskäytävään (default gateway) Gateway-sarakkeessa on sen IP-osoite `192.168.253.1.` Interface-sarakkeessa on sen verkkokortin IP-osoite, josta on yhteys ko. reitittimeen. Metric-sarake kertoo yhteyden suhteellisen nopeuden. 127.0.0.1`-osoitetta kone käyttää keskustellessan itsensä kanssa. `On-link`-merkintä tarkoittaa, ettei yhteyden muodostamiseen tarvita reititintä.
+
+# ARP
+`arp -a` komennolla nähdään onko saatu vastaus MAC-osoitetta koskevaan kyselyy. Jos IP-osoitetta vastaavaa MAC-osoitetta ei ole näkyvissä syynä on yleensä se, että kone ei ole päällä tai että kyseessä on fyysisen verkon katkos.
+
+```
+C:\Windows\System32>arp -a
+
+Interface: 192.168.253.100 --- 0xa
+  Internet Address      Physical Address      Type
+  192.168.253.1         c8-cb-b8-de-6b-00     dynamic
+  192.168.253.101       84-a9-3e-8c-21-1b     dynamic
+  192.168.253.102       84-a9-3e-8c-24-89     dynamic
+  192.168.253.103       84-a9-3e-8c-24-c1     dynamic
+```
+Ensimmäisellä rivillä on reitittimen 192.168.253.1 MAC-osoite. Tästä tiedetään, että yhteys on kunnossa. Muiden kuin oman verkon koneiden liikenteen kuuluu mennä tämän osoitteen kautta. Oman verkon koneiden MAC-osoitteiden pitää näkyä.
+
+#### HUOM!
+Windows-koneessa ARP-välimuisti tyhjennetään 4 min välein. Jos halutaan tutkia vastaako kone ARP-kyselyihin, kannattaa ensin tehdä PING-testi ja katsoa vasta sen jälkeen ARP-taulua.
