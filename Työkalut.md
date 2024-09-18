@@ -3,6 +3,12 @@ Käyttöjärjestelmä tarjoaa verkon toiminnan selvittämiseen ja vianhakuun val
 |Ohjelma|käyttötarkoitus|
 |---|---|
 PING (Packet Internet Groper) | Lähettää yhteyden testauspaketin kohdejärjestelmälle
+NSLOOKUP | Lähettää kyselyitä DNS-palvelimille
+NETSTAT | Selvittää yhteyksien tilan ja kuuntelussa olevat palvelinportit
+IPCONFIG (Windows) IFCONFIG (Linux) | Koneen IP-asetukset ja MAC-osoitteet
+TRACERT | Reitityksen selvittämiseen oman ja kohdejärjestelmän välillä
+ROUTE | Oman koneen reititystaulun tutkiminen ja muokkaus
+ARP | IP-MAC-osoiteparien selvittäminen
 
 Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan testata, ohjelma lähettää ICMP Echo Request -viestinä testipaketin vastaanottajalle. Vastaanottaja läheettää (jos haluaa) paketin takaisin ICMP Echo Reply -viestinä. Komennolla voi selvittää nopeasti toimivatko IP-verkon peruspalvelut.
 
