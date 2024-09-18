@@ -10,14 +10,21 @@ TRACERT | Reitityksen selvittämiseen oman ja kohdejärjestelmän välillä
 ROUTE | Oman koneen reititystaulun tutkiminen ja muokkaus
 ARP | IP-MAC-osoiteparien selvittäminen
 
+## PING
+Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan testata, ohjelma lähettää ICMP Echo Request -viestinä testipaketin vastaanottajalle. Vastaanottaja läheettää (jos haluaa) paketin takaisin ICMP Echo Reply -viestinä. Komennolla voi selvittää nopeasti toimivatko IP-verkon peruspalvelut.
+
+`ping www.raseko.fi` selvittää saadaanko DNS-palvelusta tieto koneen IP-osoitteesta. Jos saadaan IP-osoite, DNS-palvelin toimii. Tarvittaessa selvitetään, onko IP-osoite oikein käyttämällä NSLOOKUP-komentoa. `ping 10.66.0.2`selvittää muodostuuko yhteys tiettyyn IP-osoitteeseen. Pääsääntönä palomuureissa on se, että palvelimet vastaavat ICMP Echo -viesteihin ja työasemat eivät.
+
+`ping /?` näyttää komennon syntaksin ja käytettävissä olevat parametrit.
+
 Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan testata, ohjelma lähettää ICMP Echo Request -viestinä testipaketin vastaanottajalle. Vastaanottaja läheettää (jos haluaa) paketin takaisin ICMP Echo Reply -viestinä. Komennolla voi selvittää nopeasti toimivatko IP-verkon peruspalvelut.
 
 ping www.raseko.fi selvittää saadaanko DNS-palvelusta tieto koneen IP-osoitteesta. Jos saadaan IP-osoite, DNS-palvelin toimii. Tarvittaessa selvitetään, onko IP-osoite oikein käyttämällä NSLOOKUP-komentoa. ping 10.66.0.2selvittää muodostuuko yhteys tiettyyn IP-osoitteeseen. Pääsääntönä palomuureissa on se, että palvelimet vastaavat ICMP Echo -viesteihin ja työasemat eivät.
 
-ping /? näyttää komennon syntaksin ja käytettävissä olevat parametrit.
+`ping /?` näyttää komennon syntaksin ja käytettävissä olevat parametrit.
 
 ```
-C:\Users\skibi>ping /?
+C:\Users\MikaVainio>ping /?
 
 Usage: ping [-t] [-a] [-n count] [-l size] [-f] [-i TTL] [-v TOS]
             [-r count] [-s count] [[-j host-list] | [-k host-list]]
@@ -33,23 +40,6 @@ Options:
     -l size        Send buffer size.
     -f             Set Don't Fragment flag in packet (IPv4-only).
     -i TTL         Time To Live.
-    -v TOS         Type Of Service (IPv4-only. This setting has been deprecated
-                   and has no effect on the type of service field in the IP
-                   Header).
-    -r count       Record route for count hops (IPv4-only).
-    -s count       Timestamp for count hops (IPv4-only).
-    -j host-list   Loose source route along host-list (IPv4-only).
-    -k host-list   Strict source route along host-list (IPv4-only).
-    -w timeout     Timeout in milliseconds to wait for each reply.
-    -R             Use routing header to test reverse route also (IPv6-only).
-                   Per RFC 5095 the use of this routing header has been
-                   deprecated. Some systems may drop echo requests if
-                   this header is used.
-    -S srcaddr     Source address to use.
-    -c compartment Routing compartment identifier.
-    -p             Ping a Hyper-V Network Virtualization provider address.
-    -4             Force using IPv4.
-    -6             Force using IPv6.
 ```
 Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
 
@@ -57,6 +47,30 @@ Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
 Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora ja interaktiivinen tila.`nslookup` `www.raseko.fi` selvittää oletusnimipalvelimelta, mitä IP-osoitteita kohdejärjestelmä käyttää. `nslookup` käynnistää interaktiivisen tilan, jossa voi kysyä useamman koneen tietoja tai hakea muita kuin osoitetietueita DNS-palvelimelta. Interaktiivisesta tilasta poistutaan `exit`-komennolla.
 
 Komennon ohjeen saa näkyville interaktiivisessa tilassa komennolla `help`. Ohjeen alku näyttää seuraavalta:
+```
+C:\Users\MikaVainio>nslookup
+Default Server:  DC1.starasoft.intra
+Address:  10.66.0.2
+
+> help
+Commands:   (identifiers are shown in uppercase, [] means optional)
+NAME            - print info about the host/domain NAME using default server
+NAME1 NAME2     - as above, but use NAME2 as server
+help or ?       - print info on common commands
+set OPTION      - set an option
+    all                 - print options, current server and host
+    [no]debug           - print debugging information
+    [no]d2              - print exhaustive debugging information
+    [no]defname         - append domain name to each query
+    [no]recurse         - ask for recursive answer to query
+    [no]search          - use domain search list
+    [no]vc              - always use a virtual circuit
+    domain=NAME         - set default domain name to NAME
+    srchlist=N1[/N2/.../N6] - set domain to N1 and search list to N1,N2, etc.
+    root=NAME           - set root server to NAME
+    retry=X             - set number of retries to X
+    timeout=X           - set initial time-out interval to X seconds
+```
 
 `nslookup www.raseko.fi 8.8.8.8` komennolla kysytään rasekon web-palvelimen tietoja Googlen DNS-palvelimelta `8.8.8.8`.
 ![image](https://github.com/user-attachments/assets/c42679f4-b933-40f2-b97d-fdab3fc273ab)
@@ -65,8 +79,9 @@ Koneen asetuksissa on määritelty käytettävissä olevat DNS-palvelimet. Yleen
 
 ## NETSTAT
 Komennolla selvitetään, mitä yhteyksiä (soketteja) on käytössä. `-a` parametria käyttämällä nähdään myös palvelinsovellusten yhteyksiä vastaanottavien (kuuntelevien) porttien numerot. Komennon ohje näyttää seuraavalta.
+
 ```
-C:\Users\skibi>netstat /?
+C:\Users\MikaVainio>netstat /?
 
 Displays protocol statistics and current TCP/IP network connections.
 
