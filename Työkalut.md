@@ -44,3 +44,9 @@ Options:
 Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
 
 # NSLOOKUP
+Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora ja interaktiivinen tila.`nslookup` `www.raseko.fi` selvittää oletusnimipalvelimelta, mitä IP-osoitteita kohdejärjestelmä käyttää. `nslookup` käynnistää interaktiivisen tilan, jossa voi kysyä useamman koneen tietoja tai hakea muita kuin osoitetietueita DNS-palvelimelta. Interaktiivisesta tilasta poistutaan `exit`-komennolla.
+
+Komennon ohjeen saa näkyville interaktiivisessa tilassa komennolla `help`. Ohjeen alku näyttää seuraavalta:
+
+`nslookup www.raseko.fi 8.8.8.8` komennolla kysytään rasekon web-palvelimen tietoja Googlen DNS-palvelimelta `8.8.8.8`.
+![image](https://github.com/user-attachments/assets/c42679f4-b933-40f2-b97d-fdab3fc273ab)
