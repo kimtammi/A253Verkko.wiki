@@ -6,7 +6,7 @@ ping www.raseko.fi selvittää saadaanko DNS-palvelusta tieto koneen IP-osoittee
 
 ping /? näyttää komennon syntaksin ja käytettävissä olevat parametrit.
 
-`shell
+```
 C:\Users\skibi>ping /?
 
 Usage: ping [-t] [-a] [-n count] [-l size] [-f] [-i TTL] [-v TOS]
@@ -40,4 +40,4 @@ Options:
     -p             Ping a Hyper-V Network Virtualization provider address.
     -4             Force using IPv4.
     -6             Force using IPv6.
-`
+```
