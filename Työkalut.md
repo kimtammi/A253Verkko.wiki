@@ -109,22 +109,21 @@ Näyttää koneen käytössä olevat asetukset. JOs ne on saatu DHCP-palvelimelt
 Selvittää kahden koneen välillä olevat reitittimet.
 
 ```
-PS C:\Users\skibi> tracert www.raseko.fi
+C:\Windows\System32>tracert www.raseko.fi
 
 Tracing route to fi-rantala.seravo.com [135.181.132.118]
 over a maximum of 30 hops:
 
-  1     2 ms     3 ms     1 ms  192.168.32.1
-  2     *        *        *     Request timed out.
-  3    19 ms    19 ms    17 ms  10.98.24.49
-  4    20 ms    22 ms    23 ms  141.208.27.82
-  5    21 ms    21 ms    21 ms  hls-b3-link.ip.twelve99.net [62.115.44.164]
-  6    17 ms    21 ms    26 ms  hls-b6-link.ip.twelve99.net [62.115.137.118]
-  7    22 ms    21 ms    23 ms  hetzner-ic-376888.ip.twelve99-cust.net [213.248.95.243]
-  8    20 ms    17 ms    17 ms  core31.hel1.hetzner.com [213.239.224.38]
-  9    18 ms    17 ms    19 ms  ex9k2.dc4.hel1.hetzner.com [213.239.252.210]
- 10     *        *        *     Request timed out.
- 11     *        *        *     Request timed out.
- 12     *
+  1    <1 ms    <1 ms    <1 ms  192.168.253.1
+  2     2 ms     7 ms    <1 ms  192.168.66.1
+  3     1 ms     2 ms     1 ms  62-183-143-129.co.dnainternet.fi [62.183.143.129]
+  4     2 ms     2 ms     2 ms  inet-sr2x.o.dnaip.fi [62.78.106.251]
+  5     4 ms     4 ms     4 ms  dna.ficix1.ficix.fi [193.110.226.20]
+  6     4 ms     4 ms     4 ms  hetzner.ficix1.ficix.fi [193.110.226.44]
+  7     5 ms     4 ms     4 ms  core31.hel1.hetzner.com [213.239.224.38]
+  8     5 ms     5 ms     4 ms  ex9k2.dc4.hel1.hetzner.com [213.239.252.210]
 ```
-Kuvasta nähdään, että ensimmäinen reititin on koneen oletusyhdyskäytävä (default gateway) `192.168.32.1`, josta liikenne menee edelleen Telian verkkoon `twelve99.net`
+Kuvasta nähdään, että ensimmäinen reititin on koneen oletusyhdyskäytävä (default gateway) 192.168.253.1, josta liikeen menee edelleen Rasekon sisäverkon reitittimelle 192.168.66.1. Seuraava IP-osoite on julkinen ja laitteella on myös nimi, joka kertoo sen kuuluvan DNA:lle. `FICIX` (Finnish Comercial Internet Exchange) on suomalaisten internetoperaattoreiden omistama yritys, joka huolehtii operaattoriverkkojen välisestä reitityksestä.
+
+##ROUTE
+Komennon avulla hallitaan windows-koneen reititystä. Nykyinen reittitaulu saadaan näkyviin 
