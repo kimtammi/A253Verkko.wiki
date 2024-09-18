@@ -42,3 +42,5 @@ Options:
     -6             Force using IPv6.
 ```
 Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
+
+# NSLOOKUP
