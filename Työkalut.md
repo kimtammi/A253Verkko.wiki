@@ -41,3 +41,4 @@ Options:
     -4             Force using IPv4.
     -6             Force using IPv6.
 ```
+Hakasulut `[ ]` tarkoittavat valinnaista (optional) parametria.
